@@ -1,0 +1,87 @@
+data "aws_partition" "current" {}
+
+resource "aws_backup_vault" "primary" {
+  name        = "${var.name_prefix}-vault-reclamos"
+  kms_key_arn = var.kms_key_arn
+
+  tags = {
+    Name = "vault-reclamos"
+  }
+}
+
+resource "aws_backup_vault" "dr" {
+  provider = aws.dr
+
+  name = "${var.name_prefix}-vault-reclamos-dr"
+
+  tags = {
+    Name = "vault-reclamos-dr"
+  }
+}
+
+data "aws_iam_policy_document" "backup_assume" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["backup.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "backup" {
+  name               = "${var.name_prefix}-backup-role"
+  assume_role_policy = data.aws_iam_policy_document.backup_assume.json
+
+  tags = {
+    Name = "backup-role"
+  }
+}
+
+resource "aws_iam_role_policy_attachment" "backup" {
+  role       = aws_iam_role.backup.name
+  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup"
+}
+
+resource "aws_iam_role_policy_attachment" "restore" {
+  role       = aws_iam_role.backup.name
+  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores"
+}
+
+resource "aws_backup_plan" "this" {
+  name = "${var.name_prefix}-plan-reclamos"
+
+  rule {
+    rule_name         = "respaldo-diario"
+    target_vault_name = aws_backup_vault.primary.name
+    schedule          = var.schedule
+    start_window      = 60
+    completion_window = 180
+
+    lifecycle {
+      delete_after = var.retention_days
+    }
+
+    copy_action {
+      destination_vault_arn = aws_backup_vault.dr.arn
+
+      lifecycle {
+        delete_after = var.retention_days
+      }
+    }
+  }
+
+  tags = {
+    Name = "plan-reclamos"
+  }
+}
+
+resource "aws_backup_selection" "reclamos" {
+  name         = "${var.name_prefix}-seleccion-reclamos"
+  plan_id      = aws_backup_plan.this.id
+  iam_role_arn = aws_iam_role.backup.arn
+
+  resources = [var.table_arn]
+}
