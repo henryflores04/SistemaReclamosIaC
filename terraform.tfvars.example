@@ -1,0 +1,18 @@
+project_name = "sistema-reclamos"
+environment  = "dev"
+region       = "sa-east-1"
+
+availability_zones   = ["sa-east-1a", "sa-east-1b"]
+vpc_cidr             = "10.0.0.0/16"
+private_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+
+ses_sender_identity = "no-reply@example.com"
+
+support_email = ""
+
+waf_rate_limit              = 300
+api_throttling_rate_limit   = 2000
+api_throttling_burst_limit  = 4000
+log_retention_days          = 30
+cloudtrail_retention_days   = 90
+backup_retention_days       = 35

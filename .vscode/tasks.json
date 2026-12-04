@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "terraform: init (sin backend)",
+      "type": "shell",
+      "command": "terraform init -backend=false",
+      "problemMatcher": []
+    },
+    {
+      "label": "terraform: validate",
+      "type": "shell",
+      "command": "terraform validate",
+      "problemMatcher": []
+    },
+    {
+      "label": "terraform: fmt",
+      "type": "shell",
+      "command": "terraform fmt -recursive",
+      "problemMatcher": []
+    },
+    {
+      "label": "repo: verificar referencias",
+      "type": "shell",
+      "command": "python tools/check_referencias.py",
+      "problemMatcher": []
+    }
+  ]
+}
