@@ -9,12 +9,43 @@ resource "aws_backup_vault" "primary" {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
+data "aws_iam_policy_document" "kms_dr" {
+  statement {
+    sid    = "AdministracionDeLaCuenta"
+    effect = "Allow"
+
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:root"]
+    }
+
+    actions   = ["kms:*"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid    = "AwsBackup"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["backup.amazonaws.com"]
+    }
+
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey", "kms:ReEncrypt*", "kms:DescribeKey", "kms:CreateGrant"]
+    resources = ["*"]
+  }
+}
+
 resource "aws_kms_key" "dr" {
   provider = aws.dr
 
   description             = "Llave de las copias de respaldo en la region de desastre"
   deletion_window_in_days = 30
   enable_key_rotation     = true
+  policy                  = data.aws_iam_policy_document.kms_dr.json
 
   tags = {
     Name = "${var.name_prefix}-kms-dr"

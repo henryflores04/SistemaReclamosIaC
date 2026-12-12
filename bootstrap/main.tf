@@ -26,10 +26,28 @@ resource "aws_s3_bucket_versioning" "state" {
   }
 }
 
+data "aws_partition" "current" {}
+
+data "aws_iam_policy_document" "state" {
+  statement {
+    sid    = "AdministracionDeLaCuenta"
+    effect = "Allow"
+
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:root"]
+    }
+
+    actions   = ["kms:*"]
+    resources = ["*"]
+  }
+}
+
 resource "aws_kms_key" "state" {
   description             = "Llave del estado de Terraform"
   deletion_window_in_days = 30
   enable_key_rotation     = true
+  policy                  = data.aws_iam_policy_document.state.json
 
   tags = {
     Name        = "${var.project_name}-tfstate-key"
