@@ -1,4 +1,4 @@
-# Sistema de Reclamos por MensajerÃ­a â€” infraestructura como cÃ³digo
+# Sistema de Reclamos por Mensajería â€” infraestructura como cÃ³digo
 
 Infraestructura en Terraform del proyecto del curso **Infraestructura como CÃ³digo**
 (UPAO). Reproduce el diagrama de arquitectura del informe: una plataforma web
