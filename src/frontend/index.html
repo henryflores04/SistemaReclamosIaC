@@ -18,7 +18,7 @@
 </head>
 <body>
   <header>
-    <h1>Sistema de Reclamos por MensajerÃ­a</h1>
+    <h1>Sistema de Reclamos por Mensajería</h1>
   </header>
 
   <main>
@@ -31,7 +31,7 @@
         <label for="asunto">Asunto</label>
         <input id="asunto" name="asunto" required>
 
-        <label for="descripcion">DescripciÃ³n</label>
+        <label for="descripcion">Descripción</label>
         <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
 
         <button type="submit">Enviar reclamo</button>
@@ -48,7 +48,7 @@
       evento.preventDefault();
       const resultado = document.getElementById("resultado");
       const datos = Object.fromEntries(new FormData(evento.target).entries());
-      resultado.textContent = "Enviandoâ€¦";
+      resultado.textContent = "Enviando…";
 
       try {
         const respuesta = await fetch(API_URL + "/reclamos", {
@@ -62,7 +62,7 @@
           resultado.textContent = "No se pudo registrar: " + (cuerpo.error || respuesta.status);
           return;
         }
-        resultado.textContent = "Reclamo registrado. Su cÃ³digo es " + cuerpo.codigo;
+        resultado.textContent = "Reclamo registrado. Su código es " + cuerpo.codigo;
         evento.target.reset();
       } catch (error) {
         resultado.textContent = "Error de red: " + error.message;
