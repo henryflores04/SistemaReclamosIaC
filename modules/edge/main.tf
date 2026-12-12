@@ -1,5 +1,7 @@
 data "aws_caller_identity" "current" {}
 
+data "aws_region" "current" {}
+
 data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
@@ -13,7 +15,8 @@ data "aws_cloudfront_response_headers_policy" "security" {
 }
 
 resource "aws_s3_bucket" "frontend" {
-  bucket = "${var.name_prefix}-frontend-${data.aws_caller_identity.current.account_id}"
+  bucket        = "${var.name_prefix}-frontend-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.name}"
+  force_destroy = true
 
   tags = {
     Name = "frontend-reclamos"

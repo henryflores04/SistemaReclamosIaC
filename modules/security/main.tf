@@ -9,7 +9,7 @@ locals {
   trail_name            = "${var.name_prefix}-trail"
   trail_arn             = "arn:${local.partition}:cloudtrail:${local.region}:${local.account_id}:trail/${local.trail_name}"
   log_group_arn_pattern = "arn:${local.partition}:logs:${local.region}:${local.account_id}:log-group:*"
-  bucket_name           = "${var.name_prefix}-cloudtrail-${local.account_id}"
+  bucket_name           = "${var.name_prefix}-cloudtrail-${local.account_id}-${local.region}"
 }
 
 data "aws_iam_policy_document" "kms" {
@@ -102,7 +102,8 @@ resource "aws_kms_alias" "data" {
 }
 
 resource "aws_s3_bucket" "cloudtrail" {
-  bucket = local.bucket_name
+  bucket        = local.bucket_name
+  force_destroy = true
 
   tags = {
     Name = local.bucket_name
