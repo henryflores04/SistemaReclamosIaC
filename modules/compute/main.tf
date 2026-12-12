@@ -110,6 +110,13 @@ resource "aws_iam_role_policy_attachment" "vpc_access" {
   policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
 }
 
+resource "aws_iam_role_policy_attachment" "xray" {
+  for_each = local.functions
+
+  role       = aws_iam_role.this[each.key].name
+  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/AWSXRayDaemonWriteAccess"
+}
+
 data "aws_iam_policy_document" "reclamos" {
   statement {
     sid       = "EnviarMensajesALaCola"
@@ -283,12 +290,17 @@ resource "aws_lambda_function" "this" {
   handler       = each.value.handler
   memory_size   = each.value.memory
   timeout       = each.value.timeout
+  kms_key_arn   = var.kms_key_arn
 
   filename         = data.archive_file.this[each.key].output_path
   source_code_hash = data.archive_file.this[each.key].output_base64sha256
 
   environment {
     variables = merge(local.common_env, each.value.env)
+  }
+
+  tracing_config {
+    mode = "Active"
   }
 
   vpc_config {
@@ -303,6 +315,7 @@ resource "aws_lambda_function" "this" {
     aws_iam_role_policy.procesamiento,
     aws_iam_role_policy.notificaciones,
     aws_iam_role_policy_attachment.vpc_access,
+    aws_iam_role_policy_attachment.xray,
     aws_cloudwatch_log_group.this,
   ]
 }
