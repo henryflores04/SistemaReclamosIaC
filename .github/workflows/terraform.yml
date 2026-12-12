@@ -1,0 +1,27 @@
+name: terraform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+
+      - name: Formato
+        run: terraform fmt -check -recursive
+
+      - name: Init sin backend remoto
+        run: terraform init -backend=false
+
+      - name: Validar
+        run: terraform validate
