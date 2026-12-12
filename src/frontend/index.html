@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -18,7 +18,7 @@
 </head>
 <body>
   <header>
-    <h1>Sistema de Reclamos por Mensajería</h1>
+    <h1>Sistema de Reclamos por MensajerÃ­a</h1>
   </header>
 
   <main>
@@ -31,7 +31,7 @@
         <label for="asunto">Asunto</label>
         <input id="asunto" name="asunto" required>
 
-        <label for="descripcion">Descripción</label>
+        <label for="descripcion">DescripciÃ³n</label>
         <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
 
         <button type="submit">Enviar reclamo</button>
@@ -42,13 +42,13 @@
 
   <script>
 
-    const API_URL = "https://REEMPLAZAR.execute-api.sa-east-1.amazonaws.com/prod";
+    const API_URL = "https://cey3e48edg.execute-api.sa-east-1.amazonaws.com/prod";
 
     document.getElementById("formulario").addEventListener("submit", async (evento) => {
       evento.preventDefault();
       const resultado = document.getElementById("resultado");
       const datos = Object.fromEntries(new FormData(evento.target).entries());
-      resultado.textContent = "Enviando…";
+      resultado.textContent = "Enviandoâ€¦";
 
       try {
         const respuesta = await fetch(API_URL + "/reclamos", {
@@ -62,7 +62,7 @@
           resultado.textContent = "No se pudo registrar: " + (cuerpo.error || respuesta.status);
           return;
         }
-        resultado.textContent = "Reclamo registrado. Su código es " + cuerpo.codigo;
+        resultado.textContent = "Reclamo registrado. Su cÃ³digo es " + cuerpo.codigo;
         evento.target.reset();
       } catch (error) {
         resultado.textContent = "Error de red: " + error.message;
