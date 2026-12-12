@@ -5,7 +5,7 @@ variable "project_name" {
 
   validation {
     condition     = can(regex("^[a-z0-9-]{3,30}$", var.project_name))
-    error_message = "project_name debe tener entre 3 y 30 caracteres: minúsculas, números y guiones."
+    error_message = "project_name debe tener entre 3 y 30 caracteres: minÃºsculas, nÃºmeros y guiones."
   }
 }
 
@@ -16,26 +16,26 @@ variable "environment" {
 }
 
 variable "region" {
-  description = "Región principal del sistema (ver Figura 1)."
+  description = "RegiÃ³n principal del sistema (ver Figura 1)."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-1"
 }
 
 variable "dr_region" {
-  description = "Región de respaldo para AWS Backup (RNF-11). Debe ser distinta de region."
+  description = "RegiÃ³n de respaldo para AWS Backup (RNF-11). Debe ser distinta de region."
   type        = string
-  default     = "us-east-1"
+  default     = "us-west-2"
 
   validation {
     condition     = var.dr_region != var.region
-    error_message = "dr_region debe ser distinta de region: AWS Backup copia a otra región."
+    error_message = "dr_region debe ser distinta de region: AWS Backup copia a otra regiÃ³n."
   }
 }
 
 variable "availability_zones" {
   description = "Zonas de disponibilidad de las subredes A y B (AZ-01 y AZ-02)."
   type        = list(string)
-  default     = ["sa-east-1a", "sa-east-1b"]
+  default     = ["us-east-1a", "us-east-1b"]
 
   validation {
     condition     = length(var.availability_zones) == 2
@@ -67,7 +67,7 @@ variable "lambda_runtime" {
 }
 
 variable "log_retention_days" {
-  description = "Días de retención de los logs en CloudWatch (RNF-06, RNF-10)."
+  description = "DÃ­as de retenciÃ³n de los logs en CloudWatch (RNF-06, RNF-10)."
   type        = number
   default     = 30
 }
@@ -85,7 +85,7 @@ variable "api_throttling_rate_limit" {
 }
 
 variable "api_throttling_burst_limit" {
-  description = "Ráfaga máxima de peticiones de la API."
+  description = "RÃ¡faga mÃ¡xima de peticiones de la API."
   type        = number
   default     = 4000
 }
@@ -103,19 +103,19 @@ variable "ses_sender_identity" {
 }
 
 variable "support_email" {
-  description = "Correo del equipo de soporte (regla R4). Si queda vacío no se suscribe a SNS."
+  description = "Correo del equipo de soporte (regla R4). Si queda vacÃ­o no se suscribe a SNS."
   type        = string
   default     = ""
 }
 
 variable "cloudtrail_retention_days" {
-  description = "Días que se conservan los registros de CloudTrail en S3 (RNF-06)."
+  description = "DÃ­as que se conservan los registros de CloudTrail en S3 (RNF-06)."
   type        = number
   default     = 90
 }
 
 variable "backup_retention_days" {
-  description = "Días que se conservan los respaldos de tabla-reclamos (RNF-11)."
+  description = "DÃ­as que se conservan los respaldos de tabla-reclamos (RNF-11)."
   type        = number
   default     = 35
 }
@@ -127,13 +127,13 @@ variable "budget_limit_usd" {
 }
 
 variable "budget_email" {
-  description = "Correo que recibe la alerta de presupuesto. Vacío = sin notificación."
+  description = "Correo que recibe la alerta de presupuesto. VacÃ­o = sin notificaciÃ³n."
   type        = string
   default     = ""
 }
 
 variable "cloudfront_price_class" {
-  description = "Clase de precio de la distribución de CloudFront."
+  description = "Clase de precio de la distribuciÃ³n de CloudFront."
   type        = string
   default     = "PriceClass_100"
 }
