@@ -54,14 +54,8 @@ data "aws_iam_policy_document" "kms" {
       identifiers = ["cloudtrail.amazonaws.com"]
     }
 
-    actions   = ["kms:GenerateDataKey*", "kms:DescribeKey"]
+    actions   = ["kms:GenerateDataKey*", "kms:DescribeKey", "kms:Decrypt"]
     resources = ["*"]
-
-    condition {
-      test     = "StringLike"
-      variable = "kms:EncryptionContext:aws:cloudtrail:arn"
-      values   = ["arn:${local.partition}:cloudtrail:*:${local.account_id}:trail/*"]
-    }
   }
 
   statement {
@@ -216,7 +210,6 @@ resource "aws_s3_bucket_policy" "cloudtrail" {
 resource "aws_cloudtrail" "this" {
   name                          = local.trail_name
   s3_bucket_name                = aws_s3_bucket.cloudtrail.id
-  s3_key_prefix                 = "AWSLogs"
   include_global_service_events = true
   is_multi_region_trail         = true
   enable_log_file_validation    = true
