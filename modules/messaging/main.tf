@@ -48,6 +48,10 @@ resource "aws_sesv2_configuration_set" "this" {
   tags = {
     Name = "configuracion-correos"
   }
+
+  lifecycle {
+    ignore_changes = [delivery_options]
+  }
 }
 
 resource "aws_sesv2_email_identity" "this" {
