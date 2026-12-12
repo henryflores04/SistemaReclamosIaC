@@ -26,13 +26,31 @@ resource "aws_s3_bucket_versioning" "state" {
   }
 }
 
+resource "aws_kms_key" "state" {
+  description             = "Llave del estado de Terraform"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  tags = {
+    Name        = "${var.project_name}-tfstate-key"
+    Environment = "bootstrap"
+  }
+}
+
+resource "aws_kms_alias" "state" {
+  name          = "alias/${var.project_name}-tfstate"
+  target_key_id = aws_kms_key.state.key_id
+}
+
 resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
   bucket = aws_s3_bucket.state.id
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.state.arn
     }
+    bucket_key_enabled = true
   }
 }
 
