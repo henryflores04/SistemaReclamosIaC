@@ -18,12 +18,6 @@
       "type": "shell",
       "command": "terraform fmt -recursive",
       "problemMatcher": []
-    },
-    {
-      "label": "repo: verificar referencias",
-      "type": "shell",
-      "command": "python tools/check_referencias.py",
-      "problemMatcher": []
     }
   ]
 }

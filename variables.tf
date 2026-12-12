@@ -120,6 +120,18 @@ variable "backup_retention_days" {
   default     = 35
 }
 
+variable "budget_limit_usd" {
+  description = "Presupuesto mensual en USD que vigila la alerta de costos."
+  type        = number
+  default     = 10
+}
+
+variable "budget_email" {
+  description = "Correo que recibe la alerta de presupuesto. Vacío = sin notificación."
+  type        = string
+  default     = ""
+}
+
 variable "cloudfront_price_class" {
   description = "Clase de precio de la distribución de CloudFront."
   type        = string
