@@ -214,6 +214,40 @@ resource "aws_api_gateway_deployment" "this" {
   ]
 }
 
+data "aws_partition" "current" {}
+
+data "aws_iam_policy_document" "apigw_assume" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["apigateway.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "apigw_logs" {
+  name               = "${var.name_prefix}-apigw-logs-role"
+  assume_role_policy = data.aws_iam_policy_document.apigw_assume.json
+
+  tags = {
+    Name = "apigw-logs-role"
+  }
+}
+
+resource "aws_iam_role_policy_attachment" "apigw_logs" {
+  role       = aws_iam_role.apigw_logs.name
+  policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+}
+
+resource "aws_api_gateway_account" "this" {
+  cloudwatch_role_arn = aws_iam_role.apigw_logs.arn
+
+  depends_on = [aws_iam_role_policy_attachment.apigw_logs]
+}
+
 resource "aws_api_gateway_stage" "this" {
   rest_api_id   = aws_api_gateway_rest_api.this.id
   deployment_id = aws_api_gateway_deployment.this.id
@@ -241,6 +275,8 @@ resource "aws_api_gateway_stage" "this" {
   tags = {
     Name = "api-reclamos-${var.stage_name}"
   }
+
+  depends_on = [aws_api_gateway_account.this]
 }
 
 resource "aws_api_gateway_method_settings" "all" {
