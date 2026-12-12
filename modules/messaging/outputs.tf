@@ -52,3 +52,8 @@ output "ses_configuration_set_name" {
   description = "Configuration set de SES con métricas de reputación."
   value       = aws_sesv2_configuration_set.this.configuration_set_name
 }
+
+output "ses_configuration_set_arn" {
+  description = "ARN del configuration set de SES."
+  value       = aws_sesv2_configuration_set.this.arn
+}

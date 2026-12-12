@@ -52,6 +52,7 @@ module "compute" {
   ses_from_address           = module.messaging.ses_sender_identity
   ses_configuration_set_name = module.messaging.ses_configuration_set_name
   ses_identity_arn           = module.messaging.ses_identity_arn
+  ses_configuration_set_arn  = module.messaging.ses_configuration_set_arn
   log_retention_days         = var.log_retention_days
 }
 

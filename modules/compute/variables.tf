@@ -69,6 +69,11 @@ variable "ses_identity_arn" {
   type        = string
 }
 
+variable "ses_configuration_set_arn" {
+  description = "ARN del configuration set de SES."
+  type        = string
+}
+
 variable "log_retention_days" {
   description = "Días de retención de los logs."
   type        = number

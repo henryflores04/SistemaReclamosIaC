@@ -239,7 +239,7 @@ data "aws_iam_policy_document" "notificaciones" {
   statement {
     sid       = "EnviarCorreos"
     actions   = ["ses:SendEmail", "ses:SendRawEmail", "ses:SendTemplatedEmail"]
-    resources = [var.ses_identity_arn]
+    resources = [var.ses_identity_arn, var.ses_configuration_set_arn]
   }
 
   statement {
