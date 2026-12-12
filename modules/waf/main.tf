@@ -8,7 +8,7 @@ locals {
 
 resource "aws_wafv2_web_acl" "regional" {
   name        = "${var.name_prefix}-acl-api"
-  description = "Protege la API de reclamos (RNF-04)"
+  description = "Protege la API de reclamos RNF-04"
   scope       = "REGIONAL"
 
   default_action {
@@ -78,7 +78,7 @@ resource "aws_wafv2_web_acl" "cloudfront" {
   provider = aws.us_east_1
 
   name        = "${var.name_prefix}-acl-cloudfront"
-  description = "Protege CloudFront y, con ello, el frontend y al ciudadano (RNF-04)"
+  description = "Protege CloudFront y el frontend del ciudadano RNF-04"
   scope       = "CLOUDFRONT"
 
   default_action {
