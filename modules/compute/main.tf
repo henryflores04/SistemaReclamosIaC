@@ -283,6 +283,7 @@ resource "aws_lambda_function" "this" {
   handler       = each.value.handler
   memory_size   = each.value.memory
   timeout       = each.value.timeout
+  kms_key_arn   = var.kms_key_arn
 
   filename         = data.archive_file.this[each.key].output_path
   source_code_hash = data.archive_file.this[each.key].output_base64sha256
