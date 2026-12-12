@@ -38,6 +38,9 @@ Después:
    ```
 
 4. Recrear los usuarios de prueba en Cognito si se necesita la demostración.
+5. Volver a verificar el correo en SES: la identidad se borra con la
+   infraestructura, así que hay que confirmar el enlace otra vez antes de enviar
+   avisos.
 
 ## Cierre
 
