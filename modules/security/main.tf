@@ -3,13 +3,13 @@ data "aws_partition" "current" {}
 data "aws_region" "current" {}
 
 locals {
-  account_id  = data.aws_caller_identity.current.account_id
-  partition   = data.aws_partition.current.partition
-  region      = data.aws_region.current.name
-  trail_name  = "${var.name_prefix}-trail"
-  trail_arn   = "arn:${local.partition}:cloudtrail:${local.region}:${local.account_id}:trail/${local.trail_name}"
+  account_id            = data.aws_caller_identity.current.account_id
+  partition             = data.aws_partition.current.partition
+  region                = data.aws_region.current.name
+  trail_name            = "${var.name_prefix}-trail"
+  trail_arn             = "arn:${local.partition}:cloudtrail:${local.region}:${local.account_id}:trail/${local.trail_name}"
   log_group_arn_pattern = "arn:${local.partition}:logs:${local.region}:${local.account_id}:log-group:*"
-  bucket_name = "${var.name_prefix}-cloudtrail-${local.account_id}"
+  bucket_name           = "${var.name_prefix}-cloudtrail-${local.account_id}"
 }
 
 data "aws_iam_policy_document" "kms" {

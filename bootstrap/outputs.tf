@@ -10,7 +10,7 @@ output "lock_table" {
 
 output "backend_snippet" {
   description = "Bloque que hay que copiar en backend.tf del módulo principal."
-  value = <<-EOT
+  value       = <<-EOT
     terraform {
       backend "s3" {
         bucket         = "${aws_s3_bucket.state.id}"

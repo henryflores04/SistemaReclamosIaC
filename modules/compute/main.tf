@@ -15,8 +15,8 @@ locals {
       memory      = 256
       timeout     = 10
       env = {
-        COLA_URL    = var.queue_url
-        DIAS_PLAZO  = "15"
+        COLA_URL   = var.queue_url
+        DIAS_PLAZO = "15"
       }
     }
 
@@ -202,8 +202,8 @@ resource "aws_iam_role_policy" "control_plazos" {
 
 data "aws_iam_policy_document" "procesamiento" {
   statement {
-    sid     = "ConsumirLaCola"
-    actions = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"]
+    sid       = "ConsumirLaCola"
+    actions   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueAttributes"]
     resources = [var.queue_arn]
   }
 

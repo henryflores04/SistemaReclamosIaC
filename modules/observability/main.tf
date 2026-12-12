@@ -185,10 +185,10 @@ resource "aws_cloudwatch_dashboard" "this" {
         width  = 12
         height = 6
         properties = {
-          title   = "API: latencia p95 y errores 5xx"
-          region  = data.aws_region.current.name
-          view    = "timeSeries"
-          period  = 300
+          title  = "API: latencia p95 y errores 5xx"
+          region = data.aws_region.current.name
+          view   = "timeSeries"
+          period = 300
           metrics = [
             ["AWS/ApiGateway", "Latency", "ApiName", var.api_name, "Stage", var.api_stage_name, { stat = "p95", label = "Latencia p95 (ms)" }],
             ["AWS/ApiGateway", "5XXError", "ApiName", var.api_name, "Stage", var.api_stage_name, { stat = "Sum", label = "Errores 5xx" }],
@@ -202,10 +202,10 @@ resource "aws_cloudwatch_dashboard" "this" {
         width  = 12
         height = 6
         properties = {
-          title   = "Cola de reclamos"
-          region  = data.aws_region.current.name
-          view    = "timeSeries"
-          period  = 300
+          title  = "Cola de reclamos"
+          region = data.aws_region.current.name
+          view   = "timeSeries"
+          period = 300
           metrics = [
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", var.queue_name, { stat = "Maximum", label = "Mensajes en cola" }],
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", var.dlq_name, { stat = "Maximum", label = "Mensajes en DLQ" }],
