@@ -9,10 +9,30 @@ resource "aws_backup_vault" "primary" {
   }
 }
 
+resource "aws_kms_key" "dr" {
+  provider = aws.dr
+
+  description             = "Llave de las copias de respaldo en la region de desastre"
+  deletion_window_in_days = 30
+  enable_key_rotation     = true
+
+  tags = {
+    Name = "${var.name_prefix}-kms-dr"
+  }
+}
+
+resource "aws_kms_alias" "dr" {
+  provider = aws.dr
+
+  name          = "alias/${var.name_prefix}-dr"
+  target_key_id = aws_kms_key.dr.key_id
+}
+
 resource "aws_backup_vault" "dr" {
   provider = aws.dr
 
-  name = "${var.name_prefix}-vault-reclamos-dr"
+  name        = "${var.name_prefix}-vault-reclamos-dr"
+  kms_key_arn = aws_kms_key.dr.arn
 
   tags = {
     Name = "vault-reclamos-dr"
